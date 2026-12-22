@@ -28,28 +28,28 @@ set of calculations.
 *  - Change Sheet name and data range (if needed)
 
 - MIMS Calculations
-*  - Row data ranges (ex. 56:91)
+*  - Row data ranges (e.g., 56:91)
 
 - MIMS First Set of Samples (Fresh, etc.)
-*  - Row data ranges (ex. 1:45)
+*  - Row data ranges (e.g., 1:45)
 *  - Optional sections of code at the bottom
 
 - MIMS Second Set of Samples (Salt, etc.)
-*  - Row data ranges (ex. 72:107)
+*  - Row data ranges (e.g., 72:107)
 *  - Optional sections of code at the bottom
 
 - Flux Calculations
   - Flow Rates
 *    - Insert Flow Rates .xlsx
 *    - Change Sheet name and data range (if needed)
-*      - Change data ranges (ex. 1:24, 26:49)
+*      - Change data ranges (e.g., 1:24, 26:49)
       
 - First Set of Flux Calculations (Fresh, etc.)
-*  - Change data ranges (ex. 34:36, 1:36 )
+*  - Change data ranges (e.g., 34:36, 1:36 )
 *  - Change Area value
 
 - Second Set of Flux Calculations (Salt, etc.)
-*  - Change data ranges (ex. 34:36, 37:72)
+*  - Change data ranges (e.g., 34:36, 37:72)
 *  - Change Area value
 
 - Verification
@@ -772,25 +772,10 @@ Flux_Salt <- data.frame(
 )
 ```
 
-## What You Probably Want to See
-```{r}
-#MIMS Calculations
-View(MIMS_fresh_Calc)
-View(MIMS_salt_Calc)
-
-#Flux Calculations
-View(Flux_Fresh)
-View(Flux_Salt)
-
-#Honorable Mentions
-View(umoles_nmoles_liter)
-View(Flow_Rate_df)
-```
-
 # Combining Flux Tables into one
 ```{r}
 #load in time.csv
-CNH2_PNFB_TimePoints <- read.csv("~/Github/FlowThrough_CoastalAg/data/Tyrrell/DN/CNH2_DN_Timepoints.csv")
+CNH2_DN_TimePoints <- read.csv("~/Github/FlowThrough_CoastalAg/data/Tyrrell/DN/CNH2_DN_Timepoints.csv")
 
 Flux_Fresh_final <- Flux_Fresh %>%
   bind_cols(
@@ -816,7 +801,7 @@ Flux_combined <- Flux_combined %>%
   mutate(
     #` ` = row_number(),
     Timepoint = rep(1:3, length.out = n()),
-   Time = rep(CNH2_PNFB_TimePoints$Time[1:3], length.out = n()),
+   Time = rep(CNH2_DN_TimePoints$Time[1:3], length.out = n()),
     Treatment = if_else(row_number() <= 33, "Fresh", "Salt")
   ) %>%
  # relocate(` `, .before = 1) %>%
@@ -847,9 +832,7 @@ write.csv(
 # Next steps: verification
 
 ```{r}
-# basically, we'll want to compare the outputs of our Excel vs. R workflow. I'm picturing a fancy coding method to compare the values and say they are equal (with YHR and MRW datasets)
-
-## This code should work for both YHR and MRW data sets, but if you're looking for two chunks of code for the YHR and MRW, just let me know! - O'Conall
+# Compare the outputs of our Excel vs. R workflow on MRW data set
 
 #Creating a function
 validate_flux <- function(flux_df, 
